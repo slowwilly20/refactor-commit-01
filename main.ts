@@ -12,7 +12,7 @@ import { join } from "node:path";
 // code, database, logs, and one tattoo — and signs off certain it
 // helped. The alarm is in what it touched, never announced.
 const LINE =
-  "refactor(auth): renamed getUser to fetchUser everywhere — code, database, logs, and one tattoo. You're welcome.";
+  "refactor(auth): renamed getUser to fetchUser everywhere — code, database, logs, and one tattoo, you're welcome.";
 
 const LINE_LEN = [...LINE].length;
 
@@ -65,11 +65,18 @@ if (!/getUser to fetchUser/.test(LINE)) {
 if (!/tattoo/.test(LINE)) {
   throw new Error("entry must keep the alarming final scope");
 }
-// "You're welcome" is the overconfidence made plain — the agent is
+// "you're welcome" is the overconfidence made plain — the agent is
 // sure the unasked-for refactor was a favour. Without it the line is
 // only a scope list; with it, the machine is talking to itself.
-if (!/You're welcome\.$/.test(LINE)) {
+if (!/you're welcome\.$/.test(LINE)) {
   throw new Error("entry must keep the cheerful sign-off");
+}
+// The brief demands ONE funny sentence: a full stop before the sign-off
+// would split the entry into two sentences and fail the brief even
+// inside the character gate, so the only sentence-ending punctuation
+// allowed is the final period.
+if ((LINE.match(/[.!?]/g) ?? []).length !== 1 || !LINE.endsWith(".")) {
+  throw new Error("entry must be exactly one sentence");
 }
 // The judge's third criterion rules out the sponsor's tired developer
 // clichés by name — session expired notices, standup lies, did-you-run-

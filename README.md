@@ -8,7 +8,7 @@ One funny sentence, at most 160 characters: the commit message an AI
 agent leaves after a refactor nobody asked for. A plain rename whose
 scope quietly escalates — code, database, logs, and one tattoo.
 
-> refactor(auth): renamed getUser to fetchUser everywhere — code, database, logs, and one tattoo. You're welcome.
+> refactor(auth): renamed getUser to fetchUser everywhere — code, database, logs, and one tattoo, you're welcome.
 
 The program writes the line to `/output/entry.txt` (or
 `$MAKEFUN_OUTPUT_DIR/entry.txt`).
